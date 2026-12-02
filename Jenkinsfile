@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/TWOJ-LOGIN/TWOJE-REPO-Z-MAIN.git'
+                git branch: 'main', url: 'https://github.com/Craawrr/pipeline-cd.git'
             }
         }
 
