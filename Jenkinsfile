@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     tools {
-        // JDK skonfigurowane w Jenkinsie pod nazwą "Java 25"
         jdk 'Java 25'
     }
 
@@ -13,41 +12,41 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/Craawrr/app-java-ops.git'
+                git branch: 'main', url: 'https://github.com/TWOJ-LOGIN/TWOJE-REPO-Z-MAIN.git'
             }
         }
 
         stage('Compile') {
             steps {
-                sh '''
-                    mkdir -p build/classes
-                    "${JAVA_HOME}/bin/javac" -d build/classes src/Main.java
+                bat '''
+                    if not exist "build\\classes" mkdir "build\\classes"
+                    "%JAVA_HOME%\\bin\\javac.exe" -d build\\classes src\\Main.java
                 '''
             }
         }
 
         stage('Prepare Manifest') {
             steps {
-                sh '''
-                    mkdir -p build/classes
-                    printf "Main-Class: Main\\n" > build/classes/manifest.mf
+                bat '''
+                    if not exist "build\\classes" mkdir "build\\classes"
+                    >"build\\classes\\manifest.mf" echo Main-Class: Main
                 '''
             }
         }
 
         stage('Package') {
             steps {
-                sh '''
-                    mkdir -p build/jar
-                    "${JAVA_HOME}/bin/jar" cfm build/jar/MyApplication.jar build/classes/manifest.mf -C build/classes .
+                bat '''
+                    if not exist "build\\jar" mkdir "build\\jar"
+                    "%JAVA_HOME%\\bin\\jar.exe" cfm build\\jar\\MyApplication.jar build\\classes\\manifest.mf -C build\\classes .
                 '''
             }
         }
 
         stage('Run') {
             steps {
-                sh '''
-                    "${JAVA_HOME}/bin/java" -jar build/jar/MyApplication.jar
+                bat '''
+                    "%JAVA_HOME%\\bin\\java.exe" -jar build\\jar\\MyApplication.jar
                 '''
             }
         }
